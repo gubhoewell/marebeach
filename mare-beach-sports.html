@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maré Beach Sports – Londrina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  /* ── TOKENS ── */
+  :root {
+    --bg:       #080810;
+    --surface:  #12121e;
+    --card:     #18182a;
+    --border:   rgba(255,255,255,.08);
+
+    --verde:    #7CBF8A;   /* verde logo */
+    --roxo:     #4B2F8A;   /* roxo logo  */
+    --rosa:     #E8398A;   /* rosa/magenta logo */
+    --azul:     #7ED4E8;   /* azul claro logo */
+    --branco:   #F5F5F5;
+    --cinza:    #A0A0B0;
+
+    /* accent principal = rosa vibrante */
+    --accent:   #E8398A;
+    --accent2:  #7CBF8A;
+
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body:    'Montserrat', sans-serif;
+  }
+
+  /* ── RESET ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--branco); font-family: var(--font-body); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  /* ── PREVIEW BAR ── */
+  .preview-bar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+    background: #E85A1A; color: #fff;
+    text-align: center; padding: 10px 16px;
+    font-family: var(--font-body); font-size: 13px; font-weight: 600; letter-spacing: .5px;
+  }
+
+  /* ── PREVIEW OVERLAY ── */
+  .preview-overlay {
+    pointer-events: none;
+    position: fixed; inset: 0; z-index: 9000;
+    display: flex; align-items: center; justify-content: center;
+    transform: rotate(-35deg);
+  }
+  .preview-overlay span {
+    font-family: var(--font-display);
+    font-size: clamp(80px, 18vw, 220px);
+    color: rgba(255,255,255,.06);
+    letter-spacing: .1em;
+    user-select: none; white-space: nowrap;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 40px; left: 0; right: 0; z-index: 800;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 40px;
+    background: rgba(8,8,16,.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 26px; letter-spacing: 2px;
+    background: linear-gradient(90deg, var(--rosa), var(--verde));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .nav-cta {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--accent); color: #fff;
+    padding: 10px 22px; border-radius: 50px;
+    font-size: 13px; font-weight: 700; letter-spacing: .5px;
+    transition: opacity .2s, transform .2s;
+  }
+  .nav-cta:hover { opacity: .9; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 120px 40px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(123,63,138,.35) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 20% 60%, rgba(232,57,138,.18) 0%, transparent 65%),
+      radial-gradient(ellipse 55% 45% at 50% 10%, rgba(124,191,138,.15) 0%, transparent 65%),
+      var(--bg);
+  }
+  /* wave decoration */
+  .hero-waves {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 200px;
+    background: linear-gradient(to top, var(--bg) 30%, transparent);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    position: relative;
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--accent2); font-size: 13px; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 32px; height: 2px; background: var(--accent2);
+  }
+  .hero h1 {
+    position: relative;
+    font-family: var(--font-display);
+    font-size: clamp(52px, 9vw, 120px);
+    line-height: .95; letter-spacing: 1px;
+    max-width: 900px; margin-bottom: 28px;
+  }
+  .hero h1 .accent-rosa  { color: var(--rosa); }
+  .hero h1 .accent-verde { color: var(--verde); }
+  .hero-sub {
+    position: relative;
+    color: var(--cinza); font-size: 17px; max-width: 540px;
+    line-height: 1.65; margin-bottom: 44px;
+  }
+  .hero-actions { position: relative; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: #fff;
+    padding: 14px 32px; border-radius: 50px;
+    font-size: 15px; font-weight: 700; letter-spacing: .4px;
+    transition: opacity .2s, transform .2s;
+  }
+  .btn-primary:hover { opacity: .9; transform: translateY(-2px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1.5px solid rgba(255,255,255,.3); color: var(--branco);
+    padding: 14px 32px; border-radius: 50px;
+    font-size: 15px; font-weight: 600;
+    transition: border-color .2s, background .2s;
+  }
+  .btn-outline:hover { border-color: var(--accent2); background: rgba(124,191,138,.08); }
+
+  /* ── STATS ── */
+  .stats {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stat-item {
+    padding: 52px 40px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: clamp(52px, 7vw, 88px);
+    line-height: 1; letter-spacing: 1px;
+    background: linear-gradient(135deg, var(--rosa), var(--azul));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    display: block; margin-bottom: 10px;
+  }
+  .stat-label { color: var(--cinza); font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+
+  /* ── SECTION LABEL ── */
+  .section { padding: 100px 40px; }
+  .sec-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--rosa); font-size: 12px; font-weight: 700;
+    letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 16px;
+  }
+  .sec-eyebrow::before { content:''; display:block; width:24px; height:2px; background:var(--rosa); }
+  .sec-title {
+    font-family: var(--font-display);
+    font-size: clamp(38px, 5vw, 64px);
+    line-height: 1.05; margin-bottom: 16px;
+  }
+  .sec-sub { color: var(--cinza); font-size: 16px; max-width: 540px; }
+
+  /* ── MODALIDADES ── */
+  .modalidades-grid {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    gap: 16px; margin-top: 56px;
+  }
+  .modal-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 36px 28px;
+    transition: border-color .25s, transform .25s;
+    cursor: default;
+  }
+  .modal-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .modal-icon {
+    width: 52px; height: 52px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; margin-bottom: 20px;
+  }
+  .modal-card:nth-child(1) .modal-icon { background: rgba(232,57,138,.15); color: var(--rosa); }
+  .modal-card:nth-child(2) .modal-icon { background: rgba(124,191,138,.15); color: var(--verde); }
+  .modal-card:nth-child(3) .modal-icon { background: rgba(126,212,232,.15); color: var(--azul); }
+  .modal-card:nth-child(4) .modal-icon { background: rgba(75,47,138,.3); color: #b89ef7; }
+  .modal-name { font-family: var(--font-display); font-size: 28px; letter-spacing: 1px; margin-bottom: 10px; }
+  .modal-desc { color: var(--cinza); font-size: 14px; line-height: 1.6; }
+
+  /* ── SERVIÇOS ── */
+  .servicos-bg { background: var(--surface); }
+  .servicos-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 56px; }
+  .serv-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 32px 28px;
+    display: flex; align-items: flex-start; gap: 18px;
+    transition: border-color .25s;
+  }
+  .serv-card:hover { border-color: var(--accent2); }
+  .serv-icon {
+    flex-shrink: 0; width: 46px; height: 46px; border-radius: 10px;
+    background: rgba(124,191,138,.12); color: var(--verde);
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+  }
+  .serv-name { font-family: var(--font-display); font-size: 22px; letter-spacing: .5px; margin-bottom: 6px; }
+  .serv-desc { color: var(--cinza); font-size: 13px; line-height: 1.6; }
+
+  /* ── PLANOS ── */
+  .planos-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 56px; }
+  .plano-card {
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: 20px; padding: 36px 32px;
+    position: relative; transition: border-color .25s, transform .25s;
+  }
+  .plano-card:hover { transform: translateY(-4px); }
+  .plano-card.popular {
+    border-color: var(--rosa);
+    background: linear-gradient(160deg, rgba(232,57,138,.1) 0%, var(--card) 50%);
+  }
+  .plano-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--rosa); color: #fff;
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    padding: 5px 16px; border-radius: 50px; text-transform: uppercase;
+  }
+  .plano-nome { font-family: var(--font-display); font-size: 30px; letter-spacing: 1px; margin-bottom: 8px; }
+  .plano-preco {
+    font-family: var(--font-display); font-size: 48px; color: var(--cinza);
+    line-height: 1; margin-bottom: 24px; letter-spacing: 1px;
+  }
+  .plano-preco span { font-size: 18px; }
+  .plano-features { list-style: none; margin-bottom: 32px; }
+  .plano-features li {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; color: var(--cinza); padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .plano-features li i { color: var(--verde); font-size: 18px; flex-shrink: 0; }
+  .plano-cta {
+    display: block; text-align: center;
+    padding: 13px; border-radius: 50px;
+    font-size: 14px; font-weight: 700; letter-spacing: .5px;
+    transition: opacity .2s;
+  }
+  .plano-cta:hover { opacity: .85; }
+  .plano-card.popular .plano-cta { background: var(--rosa); color: #fff; }
+  .plano-card:not(.popular) .plano-cta { border: 1.5px solid rgba(255,255,255,.25); color: var(--branco); }
+
+  /* ── AVALIAÇÕES ── */
+  .reviews-bg { background: var(--surface); }
+  .reviews-header { display: flex; align-items: flex-end; gap: 20px; margin-bottom: 56px; }
+  .rating-big { font-family: var(--font-display); font-size: 100px; line-height: 1; color: var(--branco); }
+  .rating-stars { color: #FFC107; font-size: 28px; margin-bottom: 6px; }
+  .rating-count { color: var(--cinza); font-size: 14px; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  .review-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px 24px;
+  }
+  .review-stars { color: #FFC107; font-size: 16px; margin-bottom: 14px; }
+  .review-text { color: var(--cinza); font-size: 14px; line-height: 1.7; margin-bottom: 18px; font-style: italic; }
+  .review-author { font-size: 13px; font-weight: 600; color: var(--branco); }
+
+  /* ── LOCALIZAÇÃO ── */
+  .localizacao-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 56px; align-items: start; }
+  .loc-info-list { list-style: none; }
+  .loc-info-list li {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 20px 0; border-bottom: 1px solid var(--border);
+  }
+  .loc-info-list li i { color: var(--rosa); font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+  .loc-label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--cinza); margin-bottom: 4px; }
+  .loc-value { font-size: 15px; font-weight: 500; }
+  .loc-map {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; overflow: hidden;
+    height: 340px;
+  }
+  .loc-map iframe { width: 100%; height: 100%; border: none; filter: grayscale(60%) invert(90%) hue-rotate(180deg); }
+  .horarios-table { width: 100%; margin-top: 8px; }
+  .horarios-table tr td { font-size: 13px; padding: 3px 0; color: var(--cinza); }
+  .horarios-table tr td:first-child { font-weight: 600; color: var(--branco); padding-right: 16px; }
+
+  /* ── CTA FINAL ── */
+  .cta-final {
+    text-align: center; padding: 120px 40px;
+    background: linear-gradient(160deg, rgba(232,57,138,.12) 0%, rgba(124,191,138,.08) 100%);
+    border-top: 1px solid var(--border);
+  }
+  .cta-final h2 {
+    font-family: var(--font-display);
+    font-size: clamp(42px, 7vw, 88px);
+    line-height: 1; margin-bottom: 20px;
+  }
+  .cta-final p { color: var(--cinza); font-size: 17px; max-width: 480px; margin: 0 auto 44px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--surface); border-top: 1px solid var(--border);
+    padding: 48px 40px; display: flex;
+    align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+  }
+  .footer-logo { font-family: var(--font-display); font-size: 22px; letter-spacing: 2px; }
+  .footer-logo span { color: var(--rosa); }
+  .footer-links { display: flex; gap: 28px; }
+  .footer-links a { color: var(--cinza); font-size: 13px; transition: color .2s; }
+  .footer-links a:hover { color: var(--branco); }
+  .footer-credit { color: var(--cinza); font-size: 12px; }
+  .footer-credit a { color: var(--rosa); font-weight: 600; }
+
+  /* ── REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 12px 20px; }
+    .hero { padding: 110px 20px 60px; }
+    .section { padding: 70px 20px; }
+    .stats { grid-template-columns: 1fr; }
+    .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+    .stat-item:last-child { border-bottom: none; }
+    .modalidades-grid { grid-template-columns: 1fr 1fr; }
+    .servicos-grid { grid-template-columns: 1fr; }
+    .planos-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .localizacao-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+  }
+  @media (max-width: 480px) {
+    .modalidades-grid { grid-template-columns: 1fr; }
+    .hero-actions { flex-direction: column; }
+    .btn-primary, .btn-outline { justify-content: center; }
+    .reviews-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .rating-big { font-size: 70px; }
+    .cta-final { padding: 80px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- BARRA PRÉVIA -->
+<div class="preview-bar">
+  Prévia — site em desenvolvimento · Hub 43 · Aprovação pendente
+</div>
+
+<!-- MARCA D'ÁGUA -->
+<div class="preview-overlay" aria-hidden="true"><span>PRÉVIA</span></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MARÉ BEACH</div>
+  <a class="nav-cta" href="https://wa.me/5543999650966" target="_blank" rel="noopener">
+    <i class="ti ti-brand-whatsapp"></i> Fale com a gente
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-waves"></div>
+  <div class="hero-eyebrow">Beach Sports · Londrina – PR</div>
+  <h1>
+    A ARENA QUE<br>
+    MOVE <span class="accent-rosa">LONDRINA</span><br>
+    NO <span class="accent-verde">BEACH</span>
+  </h1>
+  <p class="hero-sub">
+    Beach Tênis, Vôlei, Futevôlei e Funcional num só lugar. Quadras de primeira, atendimento impecável e uma comunidade que vive o esporte de verdade.
+  </p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="https://app.agendeiquadras.com.br/acessar/quadra/pr-londrina-marebeach-sports" target="_blank" rel="noopener">
+      <i class="ti ti-calendar-plus"></i> Reserve uma quadra
+    </a>
+    <a class="btn-outline" href="https://wa.me/5543999650966" target="_blank" rel="noopener">
+      <i class="ti ti-message-circle"></i> Agende sua aula
+    </a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item reveal">
+    <!-- PREENCHER: anos de história da arena -->
+    <span class="stat-num">+3</span>
+    <span class="stat-label">Anos de arena</span>
+  </div>
+  <div class="stat-item reveal">
+    <span class="stat-num">4,7</span>
+    <span class="stat-label">Avaliação Google ★</span>
+  </div>
+  <div class="stat-item reveal">
+    <!-- PREENCHER: número de quadras -->
+    <span class="stat-num"><!-- N --></span>
+    <span class="stat-label">Quadras disponíveis</span>
+  </div>
+</div>
+
+<!-- MODALIDADES -->
+<section class="section">
+  <p class="sec-eyebrow">O que fazemos</p>
+  <h2 class="sec-title reveal">MODALIDADES</h2>
+  <p class="sec-sub reveal">Escolha seu esporte e jogue com quem sabe o que está fazendo.</p>
+
+  <div class="modalidades-grid">
+    <div class="modal-card reveal">
+      <div class="modal-icon"><i class="ti ti-ball-tennis"></i></div>
+      <div class="modal-name">Beach Tênis</div>
+      <p class="modal-desc">O esporte que conquistou o Brasil. Quadras oficiais, aulas para todos os níveis e torneios internos.</p>
+    </div>
+    <div class="modal-card reveal">
+      <div class="modal-icon"><i class="ti ti-trophy"></i></div>
+      <div class="modal-name">Vôlei</div>
+      <p class="modal-desc">Partidas, treinos e campeonatos na areia. Conecte-se com quem divide a rede com você.</p>
+    </div>
+    <div class="modal-card reveal">
+      <div class="modal-icon"><i class="ti ti-stadium"></i></div>
+      <div class="modal-name">Futevôlei</div>
+      <p class="modal-desc">Técnica, explosão e muita adrenalina. O esporte mais espetacular da praia, aqui em Londrina.</p>
+    </div>
+    <div class="modal-card reveal">
+      <div class="modal-icon"><i class="ti ti-run"></i></div>
+      <div class="modal-name">Funcional</div>
+      <p class="modal-desc">Treino de alta performance na areia. Seu corpo vai sentir a diferença — e vai pedir mais.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="section servicos-bg">
+  <p class="sec-eyebrow">Muito mais</p>
+  <h2 class="sec-title reveal">SERVIÇOS</h2>
+  <p class="sec-sub reveal">Do treino ao campeonato, temos tudo que você precisa.</p>
+
+  <div class="servicos-grid">
+    <div class="serv-card reveal">
+      <div class="serv-icon"><i class="ti ti-sun"></i></div>
+      <div>
+        <div class="serv-name">Day Use</div>
+        <p class="serv-desc">Venha curtir a arena por um dia. Perfeito para quem quer experimentar antes de se matricular.</p>
+      </div>
+    </div>
+    <div class="serv-card reveal">
+      <div class="serv-icon"><i class="ti ti-tournament"></i></div>
+      <div>
+        <div class="serv-name">Campeonatos</div>
+        <p class="serv-desc">Torneios regulares para todas as categorias. Venha competir e fazer parte da comunidade Maré.</p>
+      </div>
+    </div>
+    <div class="serv-card reveal">
+      <div class="serv-icon"><i class="ti ti-calendar-event"></i></div>
+      <div>
+        <div class="serv-name">Aluguel de Quadras</div>
+        <p class="serv-desc">Reserve sua quadra pelo app e jogue quando e com quem quiser. Simples assim.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section class="section">
+  <p class="sec-eyebrow">Escolha o seu</p>
+  <h2 class="sec-title reveal">PLANOS</h2>
+  <p class="sec-sub reveal">Transparência e sem pegadinha. Escolha o plano que se encaixa na sua rotina.</p>
+
+  <div class="planos-grid">
+    <!-- PREENCHER: nome, preço e benefícios reais de cada plano -->
+    <div class="plano-card reveal">
+      <div class="plano-nome"><!-- PLANO 1 --></div>
+      <div class="plano-preco"><span>R$</span> A definir</div>
+      <ul class="plano-features">
+        <li><i class="ti ti-check"></i> <!-- PREENCHER: benefícios --></li>
+        <li><i class="ti ti-check"></i> <!-- PREENCHER: benefícios --></li>
+        <li><i class="ti ti-check"></i> <!-- PREENCHER: benefícios --></li>
+      </ul>
+      <a class="plano-cta" href="https://wa.me/5543999650966">Quero este plano</a>
+    </div>
+    <div class="plano-card popular reveal">
+      <div class="plano-badge">Mais popular</div>
+      <div class="plano-nome"><!-- PLANO 2 --></div>
+      <div class="plano-preco"><span>R$</span> A definir</div>
+      <ul class="plano-features">
+        <li><i class="ti ti-check"></i> <!-- PREENCHER: benefícios --></li>
+        <li><i class="ti ti-check"></i> <!-- PREENCHER: benefícios --></li>
+        <li><i class="ti ti-check"></i> <!-- PREENCHER: benefícios --></li>
+        <li><i class="ti ti-check"></i> <!-- PREENCHER: benefícios --></li>
+      </ul>
+      <a class="plano-cta" href="https://wa.me/5543999650966">Quero este plano</a>
+    </div>
+    <div class="plano-card reveal">
+      <div class="plano-nome"><!-- PLANO 3 --></div>
+      <div class="plano-preco"><span>R$</span> A definir</div>
+      <ul class="plano-features">
+        <li><i class="ti ti-check"></i> <!-- PREENCHER: benefícios --></li>
+        <li><i class="ti ti-check"></i> <!-- PREENCHER: benefícios --></li>
+        <li><i class="ti ti-check"></i> <!-- PREENCHER: benefícios --></li>
+      </ul>
+      <a class="plano-cta" href="https://wa.me/5543999650966">Quero este plano</a>
+    </div>
+  </div>
+</section>
+
+<!-- AVALIAÇÕES -->
+<section class="section reviews-bg">
+  <p class="sec-eyebrow">O que dizem</p>
+  <div class="reviews-header">
+    <div class="rating-big">4,7</div>
+    <div>
+      <div class="rating-stars">★★★★½</div>
+      <div class="rating-count">17 avaliações no Google</div>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Quadras e materiais de primeira e atendimento impecável! Melhor beach tennis de Londrina."</p>
+      <div class="review-author">Barbara Stegmann</div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Muito top o atendimento e o ambiente. Lugar que dá vontade de voltar sempre."</p>
+      <div class="review-author">Juliano Aguiar</div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Lugar sensacional! Estrutura incrível, equipe atenciosa. Recomendo demais."</p>
+      <div class="review-author">Mariana Coury Garla</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCALIZAÇÃO -->
+<section class="section">
+  <p class="sec-eyebrow">Onde estamos</p>
+  <h2 class="sec-title reveal">VENHA NOS VISITAR</h2>
+
+  <div class="localizacao-grid">
+    <ul class="loc-info-list">
+      <li>
+        <i class="ti ti-map-pin"></i>
+        <div>
+          <div class="loc-label">Endereço</div>
+          <div class="loc-value">Av. Waldemar Spranger, 855 – Tucanos<br>Londrina – PR, 86047-285</div>
+        </div>
+      </li>
+      <li>
+        <i class="ti ti-clock"></i>
+        <div>
+          <div class="loc-label">Horários</div>
+          <table class="horarios-table">
+            <tr><td>Seg – Sex</td><td>07:00–12:00 / 16:00–22:00</td></tr>
+            <tr><td>Sábado</td><td>07:00–13:00 / 15:00–22:00</td></tr>
+            <tr><td>Domingo</td><td>07:00–13:00 / 16:00–22:00</td></tr>
+          </table>
+        </div>
+      </li>
+      <li>
+        <i class="ti ti-phone"></i>
+        <div>
+          <div class="loc-label">Telefone / WhatsApp</div>
+          <div class="loc-value">(43) 99965-0966</div>
+        </div>
+      </li>
+      <li>
+        <i class="ti ti-brand-instagram"></i>
+        <div>
+          <div class="loc-label">Instagram</div>
+          <div class="loc-value">@marebeachsports</div>
+        </div>
+      </li>
+    </ul>
+
+    <div class="loc-map">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3666.5!2d-51.18!3d-23.31!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDE4JzM2LjAiUyA1McKwMTAnNDguMCJX!5e0!3m2!1spt-BR!2sbr!4v1"
+        allowfullscreen="" loading="lazy"
+        title="Localização Maré Beach Sports">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <h2 class="reveal">PRONTO PRA<br><span style="color:var(--rosa)">ENTRAR NA QUADRA?</span></h2>
+  <p class="reveal">Não espere a próxima segunda-feira. A Maré está aberta agora — reserve sua quadra ou agende uma aula em segundos.</p>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+    <a class="btn-primary" href="https://app.agendeiquadras.com.br/acessar/quadra/pr-londrina-marebeach-sports" target="_blank" rel="noopener">
+      <i class="ti ti-calendar-plus"></i> Reserve uma quadra
+    </a>
+    <a class="btn-outline" href="https://wa.me/5543999650966" target="_blank" rel="noopener">
+      <i class="ti ti-brand-whatsapp"></i> Fale pelo WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MARÉ <span>BEACH</span></div>
+  <div class="footer-links">
+    <a href="#modalidades">Modalidades</a>
+    <a href="#planos">Planos</a>
+    <a href="#localizacao">Localização</a>
+    <a href="https://www.instagram.com/marebeachsports" target="_blank" rel="noopener">Instagram</a>
+  </div>
+  <div class="footer-credit">Site desenvolvido por <a href="#" target="_blank">Hub 43</a></div>
+</footer>
+
+<!-- SCROLL REVEAL -->
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
